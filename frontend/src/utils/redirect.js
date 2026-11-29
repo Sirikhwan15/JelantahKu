@@ -7,8 +7,7 @@ export function resolveRedirect(router, redirect, role, fallback) {
   if (!redirect.startsWith('/') || redirect.startsWith('//') || redirect.includes('\\')) return fallback;
   const resolved = router.resolve(redirect);
   if (!resolved.matched.length) return fallback;
-  const roles = resolved.matched.map((r) => r.meta.roles).find(Boolean);
-  if (roles && !roles.includes(role)) return fallback;
+  if (!resolved.matched.every((r) => !r.meta.roles || r.meta.roles.includes(role))) return fallback;
   if (resolved.matched.some((r) => r.meta.guestOnly)) return fallback;
   return resolved.fullPath;
 }

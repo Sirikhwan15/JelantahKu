@@ -4,7 +4,7 @@ vi.mock('@/services/api', () => {
   class ApiError extends Error {
     constructor(status, message, details = null) { super(message); this.status = status; this.details = details; }
   }
-  return { ApiError, api: { get: vi.fn(), post: vi.fn() }, configureApi: vi.fn(), request: vi.fn() };
+  return { ApiError, api: { get: vi.fn(), post: vi.fn(), patch: vi.fn() }, configureApi: vi.fn(), request: vi.fn() };
 });
 
 import { ApiError, api } from '@/services/api';
@@ -196,7 +196,7 @@ describe('Dashboard', () => {
   it('admin memakai label "Total Jelantah Terkumpul" dan "Estimasi Margin Kotor"', async () => {
     prepare({
       token: 't', me: userOf('admin', { name: 'Admin' }),
-      handlers: { '/admin/analytics/summary': async () => ({ collected: { totalLiters: 45.9 }, payouts: { cashPaid: 276509.99 }, marginSimulation: { estimatedMargin: 90690.01 } }) },
+      handlers: { '/admin/analytics/summary': async () => ({ collected: { totalLiters: 45.9 }, deposits: { pending: 1, scheduled: 2, completed: 5, rejected: 1, cancelled: 0 }, payouts: { cashPaid: 276509.99, pointsIssued: 448 }, marginSimulation: { isSimulation: true, factorySellPricePerLiter: 8000, estimatedRevenue: 367200, cashCost: 276509.99, estimatedMargin: 90690.01, estimatedMarginPercent: 24.7 }, environmentalImpact: { totalLiters: 45.9, estimatedWaterProtectedLiters: 45900, estimatedCo2AvoidedKg: 91.8, assumptions: { waterLitersPerLiterOil: 1000, co2KgPerLiter: 2 } }, users: { household: 3, umkm: 1, courier: 2, admin: 1 }, pendingWithdrawals: { count: 2, amount: 30000 }, monthly: [{ month: '2026-11', liters: 45.9, deposits: 6 }] }) },
     });
     ctx = await mountAt('/admin');
     const t = text(ctx.root).replace(/\s/g, ' ');

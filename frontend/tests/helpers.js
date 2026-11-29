@@ -27,6 +27,8 @@ export function prepare({ token, me, meError, handlers = {} } = {}) {
   setActivePinia(createPinia());
   api.get.mockReset();
   api.post.mockReset();
+  api.patch?.mockReset?.();
+  api.put?.mockReset?.();
   api.get.mockImplementation(async (path) => {
     if (path === '/auth/me') {
       if (meError) throw meError;

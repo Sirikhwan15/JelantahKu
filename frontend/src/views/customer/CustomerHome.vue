@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue';
-import { BadgeCheck, Coins, Droplets, Leaf, RefreshCw, Wallet } from 'lucide-vue-next';
+import { BadgeCheck, Coins, Droplets, Leaf, PackagePlus, RefreshCw, Wallet } from 'lucide-vue-next';
 import AppAlert from '@/components/ui/AppAlert.vue';
 import AppButton from '@/components/ui/AppButton.vue';
 import StatCard from '@/components/shared/StatCard.vue';
@@ -40,6 +40,7 @@ onMounted(load);
   <div>
     <h1 class="text-2xl font-extrabold sm:text-3xl">Halo, {{ auth.user?.name }}</h1>
     <p class="mt-1 text-muted">Ringkasan saldo dan dampak setoran Anda.</p>
+    <AppButton to="/customer/setoran/baru" size="lg" class="mt-4"><PackagePlus class="size-5" aria-hidden="true" /> Ajukan setoran</AppButton>
 
     <AppAlert v-if="error" tone="error" class="mt-6">
       <p>{{ error }}</p>

@@ -4,7 +4,7 @@ vi.mock('@/services/api', () => {
   class ApiError extends Error {
     constructor(status, message, details = null) { super(message); this.status = status; this.details = details; }
   }
-  return { ApiError, api: { get: vi.fn(), post: vi.fn() }, configureApi: vi.fn(), request: vi.fn() };
+  return { ApiError, api: { get: vi.fn(), post: vi.fn(), patch: vi.fn() }, configureApi: vi.fn(), request: vi.fn() };
 });
 
 import { ApiError } from '@/services/api';
@@ -48,6 +48,13 @@ describe('guard navigasi', () => {
     expect((await at('/customer', { token: 't', me: userOf('umkm') })).name).toBe('customer-home');
     expect((await at('/courier', { token: 't', me: userOf('courier') })).name).toBe('courier-home');
     expect((await at('/admin', { token: 't', me: userOf('admin') })).name).toBe('admin-home');
+  });
+
+  it('batasan role pada rute ANAK dihormati (/customer/usaha hanya UMKM)', async () => {
+    expect((await at('/customer/usaha', { token: 't', me: userOf('household') })).name).toBe('forbidden');
+    expect((await at('/customer/usaha', { token: 't', me: userOf('umkm') })).name).toBe('business-profile');
+    expect((await at('/customer/usaha', { token: 't', me: userOf('courier') })).name).toBe('forbidden');
+    expect((await at('/customer/dompet', { token: 't', me: userOf('household') })).name).toBe('wallet');
   });
 
   it('pengguna yang sudah login dialihkan dari /masuk dan /daftar ke beranda perannya', async () => {
@@ -97,6 +104,8 @@ describe('resolveRedirect (anti open-redirect)', () => {
     expect(resolveRedirect(router, 'https://situs-jahat.com', 'household', fb)).toBe(fb);
     expect(resolveRedirect(router, '/\\situs-jahat.com', 'household', fb)).toBe(fb);
     expect(resolveRedirect(router, '/admin', 'household', fb)).toBe(fb);
+    expect(resolveRedirect(router, '/customer/usaha', 'household', fb)).toBe(fb); // rute anak khusus UMKM
+    expect(resolveRedirect(router, '/customer/usaha', 'umkm', fb)).toBe('/customer/usaha');
     expect(resolveRedirect(router, '/masuk', 'household', fb)).toBe(fb);
     expect(resolveRedirect(router, undefined, 'household', fb)).toBe(fb);
     expect(resolveRedirect(router, ['/customer'], 'household', fb)).toBe(fb);

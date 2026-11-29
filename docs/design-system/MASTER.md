@@ -42,7 +42,15 @@ Aturan: jangan pernah membedakan status **hanya dengan warna**; selalu sertakan 
 
 ## 5. Komponen inti (`src/components/`)
 `AppButton` (primary/secondary/ghost/danger, `loading`), `AppInput` (label tampak, hint, galat dekat field, tampil/sembunyi password),
-`AppAlert` (info/success/warning/error; `role="alert"` hanya untuk error), `StatCard`, `BrandLogo`.
+`AppAlert` (info/success/warning/error; `role="alert"` hanya untuk error), `StatCard`, `BrandLogo`,
+`AppTextarea`, `AppTabs` (pola tab ARIA, panah/Home/End), `AppDialog` (fokus terkunci, Esc menutup, fokus kembali ke pemicu, gulir latar dikunci),
+`AppPagination`, `StatusBadge` (ikon + teks), `EmptyState`, `RadioCard`, `CopyButton`, `ToastHost` (wilayah `aria-live`).
+`FilterChips` (grup tombol `aria-pressed`), `AppCheckbox`, `MonthlyBars` (batang visual `aria-hidden` + tabel `sr-only` sebagai padanan pembaca layar).
+- **Tindakan tidak dapat dibatalkan** (batalkan setoran, tarik dana, tukar poin, validasi/tolak setoran, tandai voucher terpakai, ubah harga) selalu lewat `AppDialog` konfirmasi dengan ringkasan data. Tindakan yang merugikan pihak lain (menolak setoran, menolak penarikan) memakai nada **bahaya** dan menyebut akibatnya secara eksplisit.
+- **Perubahan pengaturan** ditinjau dulu sebagai selisih "nilai lama → nilai baru"; hanya field yang berubah yang dikirim.
+- **Angka desimal** diketik dengan koma; pemisah ribuan pada kolom desimal ditolak (bukan ditebak) agar "2.500" tidak terbaca 2,5.
+- **Tombol nonaktif wajib disertai alasan tertulis** (mis. "Kurang 30 poin", "Stok habis"), bukan hanya tombol abu-abu.
+- **Nominal uang** ditandai `+`/`−` (tidak mengandalkan warna); nomor rekening disamarkan (`•••• 7890`).
 - **Target sentuh >= 44 px** (`min-h-11`); tombol hanya ikon wajib `aria-label`; ikon dekoratif `aria-hidden`.
 - Ikon: SVG `lucide-vue-next`. **Tanpa emoji** sebagai ikon.
 - Fokus keyboard selalu terlihat (outline 3 px `brand-700`, offset 2 px); tidak pernah dihapus.
@@ -55,6 +63,11 @@ galat server dipetakan ke field lewat `useFormErrors`. Placeholder >= 5,15:1.
 ## 7. Gerak
 Transisi 150-300 ms hanya pada warna/opacity/transform/lebar-bar; spinner memutar. `prefers-reduced-motion` mematikan
 animasi dan transisi secara global.
+
+## 7b. Navigasi per role
+- Navigasi bawah ponsel maksimal 5 item; sidebar desktop boleh lebih banyak. Item punya penanda `bottom`/`sidebar` di `utils/navigation.js`.
+- Admin: ponsel = Beranda, Transaksi, Penarikan, Voucher, **Kelola** (hub); desktop = halaman kelola langsung. Rute `kelola` adalah rute induk agar tab "Kelola" menyala di semua halaman anaknya.
+- Kurir: Beranda, Tugas. Batasan role dicek pada SEMUA rute di rantai (induk dan anak).
 
 ## 8. Istilah tampilan yang sudah diputuskan
 - Admin: **"Total Jelantah Terkumpul"** dan **"Estimasi Margin Kotor"** (angka simulasi).

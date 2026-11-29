@@ -36,6 +36,7 @@ onMounted(load);
   <div>
     <h1 class="text-2xl font-extrabold sm:text-3xl">Halo, {{ auth.user?.name }}</h1>
     <p class="mt-1 text-muted">Ringkasan tugas penjemputan dan penerimaan.</p>
+    <AppButton to="/courier/tugas" size="lg" class="mt-4"><Truck class="size-5" aria-hidden="true" /> Lihat tugas</AppButton>
 
     <AppAlert v-if="error" tone="error" class="mt-6">
       <p>{{ error }}</p>
