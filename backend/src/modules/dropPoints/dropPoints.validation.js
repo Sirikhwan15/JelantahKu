@@ -25,8 +25,15 @@ const createDropPointSchema = z
   })
   .refine(bothOrNone, pairMsg);
 
+// String kosong / null = hapus isian (hanya untuk field opsional).
+const clearable = (schema) => z.preprocess((v) => (v === '' ? null : v), schema.nullable());
+
 const updateDropPointSchema = z
-  .object(fields)
+  .object({
+    ...fields,
+    operatingHours: clearable(fields.operatingHours),
+    contactPhone: clearable(fields.contactPhone),
+  })
   .partial()
   .refine((v) => Object.keys(v).length > 0, 'Isi minimal satu field yang ingin diubah');
 

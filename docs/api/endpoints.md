@@ -57,7 +57,7 @@ mengembalikan `{ items, pagination: { page, limit, total, totalPages } }`.
 | POST | `/users/staff` | Buat akun kurir / admin |
 | GET / PUT | `/admin/settings` | Harga beli, poin/liter, faktor dampak, ambang badge, minimal tarik, harga jual pabrik |
 | GET / POST | `/admin/drop-points` | Daftar semua / buat |
-| PUT | `/admin/drop-points/:id` | Ubah / nonaktifkan (`isActive: false`) |
+| PUT | `/admin/drop-points/:id` | Ubah / nonaktifkan (`isActive: false`). `operatingHours` dan `contactPhone` bisa dikosongkan dengan string kosong atau `null`; `name` dan `address` tidak bisa dikosongkan |
 | GET / POST | `/admin/rewards` | Daftar semua / buat |
 | PUT | `/admin/rewards/:id` | Ubah harga poin, stok, aktif/nonaktif |
 | GET | `/admin/deposits` | Semua transaksi; filter `status` |
