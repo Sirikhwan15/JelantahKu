@@ -1,5 +1,6 @@
 'use strict';
 const path = require('path');
+const { normalizeDatabaseUrl } = require('./dbUrl');
 
 // Membaca backend/.env saat lokal. Di Vercel tidak ada file .env,
 // variabel datang dari Project Settings -> Environment Variables.
@@ -33,7 +34,7 @@ const env = {
   nodeEnv,
   isProduction: nodeEnv === 'production',
   port: toInt('PORT', 5000, { min: 1, max: 65535 }),
-  databaseUrl: required('DATABASE_URL'),
+  databaseUrl: normalizeDatabaseUrl(required('DATABASE_URL')),
   jwtSecret: required('JWT_SECRET'),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
   bcryptSaltRounds: toInt('BCRYPT_SALT_ROUNDS', 10, { min: 8, max: 14 }),

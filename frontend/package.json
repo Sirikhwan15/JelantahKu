@@ -1,6 +1,6 @@
 {
   "name": "jelantahku-frontend",
-  "version": "0.10.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,6 +9,9 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:int": "vitest run tests/integration --no-file-parallelism"
+  },
+  "engines": {
+    "node": "22.x"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
